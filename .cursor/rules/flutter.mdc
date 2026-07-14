@@ -1,0 +1,12 @@
+---
+description: Flutter mobile app conventions
+globs: mobile/**/*.dart
+alwaysApply: false
+---
+
+# Flutter Mobile
+
+- Feature-first structure: `lib/features/<name>/`
+- Call backend API only; handle loading, error, and offline states
+- Keep widgets small; extract reusable widgets to `lib/widgets/`
+- Run `dart analyze` before committing

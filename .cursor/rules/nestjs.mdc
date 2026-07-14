@@ -1,0 +1,16 @@
+---
+description: NestJS backend conventions
+globs: backend/**/*.{ts,js}
+alwaysApply: false
+---
+
+# NestJS Backend
+
+- Module → Controller → Service → Repository; keep controllers thin
+- TypeScript strict; dependency injection everywhere
+- DTOs with class-validator; validate every input
+- Guards for JWT + RBAC; consistent API response shape
+- TypeORM/Prisma + PostgreSQL; UUID primary keys; migrations for every schema change
+- Include created_at, updated_at, deleted_at; soft delete where appropriate
+- Publish async work to RabbitMQ; cache hot reads in Redis with TTL
+- Never write SQL in controllers; never skip authorization

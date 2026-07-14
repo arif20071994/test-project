@@ -1,0 +1,14 @@
+---
+description: FastAPI AI service conventions
+globs: ai/**/*.py
+alwaysApply: false
+---
+
+# FastAPI (AI Service)
+
+- One router per domain; thin endpoints, logic in services
+- Pydantic models for all request/response bodies
+- Long-running tasks via RabbitMQ, not blocking HTTP
+- Never access database directly; communicate only through approved backend APIs
+- Never bypass business rules; allow human review for business-critical decisions
+- Do not expose publicly without backend auth proxy

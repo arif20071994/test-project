@@ -1,0 +1,14 @@
+---
+description: Next.js frontend conventions for website and ERP
+globs: "{website,erp}/**/*.{ts,tsx,js,jsx}"
+alwaysApply: false
+---
+
+# Next.js (Website & ERP)
+
+- TypeScript strict mode; avoid `any`
+- App Router (`app/`); Server Components by default; `"use client"` only when needed
+- Tailwind CSS + shadcn/ui for UI
+- Fetch via NestJS backend API — never connect to PostgreSQL from client
+- Auth via httpOnly cookies; do not store JWT in localStorage
+- Colocate components with routes; extract shared UI to `components/`

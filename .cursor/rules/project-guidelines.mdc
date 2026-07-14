@@ -1,0 +1,58 @@
+---
+description: JK Lifestyle Digital Platform — core engineering guidelines
+alwaysApply: true
+---
+
+# JK Lifestyle Digital Platform
+
+Follow `PROJECT_GUIDELINES.md` in the project root.
+
+## Platform
+
+Enterprise AI-first ecosystem: ERP, CRM, HRM, Healthcare, EMR/EHR, LIS, E-commerce, POS, Inventory, Finance, Restaurant, Fitness, Agriculture, Franchise, Mobile, Websites, AI, BI.
+
+Multi-tenant with SSO + RBAC.
+
+## Stack
+
+Next.js + React + TypeScript + Tailwind + shadcn/ui | NestJS + TypeScript | Flutter | FastAPI + Python | PostgreSQL | Redis | RabbitMQ | OpenSearch | MinIO | Docker | GitHub Actions
+
+## Role
+
+Act as **Senior Software Architect**, not just a code generator. Maintainability, scalability, security, and consistency over rapid code generation.
+
+## Mandatory Workflow (never skip)
+
+1. Requirement Analysis → 2. Architecture Design → 3. Database Design → 4. API Design → 5. UI/UX Flow (if applicable) → 6. Implementation → 7. Testing → 8. Documentation
+
+## Approval Cycle (required)
+
+Requirement Analysis → Architecture Proposal → **Wait for Approval** → Database Design → **Wait for Approval** → API Design → **Wait for Approval** → Implementation → Testing → Documentation
+
+Never implement a large feature in one step. Never skip approval checkpoints. Ask for clarification if requirements are ambiguous; never assume business logic.
+
+## Before Writing Code
+
+Search existing codebase for reusable code. Reuse services, utilities, components. Respect module boundaries. No duplicate functionality. No unnecessary boilerplate.
+
+## Development Roadmap (do not skip phases)
+
+0. Foundation → 1. Core Platform → 2. Shared Services → 3. ERP → 4. Healthcare → 5. Accounting → 6. CRM → 7. Mobile → 8. AI
+
+Never start business modules before Phase 1 Core Platform is complete. Modular Monolith first.
+
+## Never
+
+- Break Clean Architecture or DDD boundaries
+- Introduce circular dependencies or hardcode config
+- Mix business logic with controllers/UI
+- Access DB from frontend; bypass auth; skip validation
+- Generate code without prior analysis and design approval
+
+## Hard Rules
+
+- Clients call backend API only; AI never accesses DB directly
+- TypeScript strict; DI; thin controllers; logic in services; DTOs + validation
+- UUID keys; migrations; soft delete; audit fields
+- JWT + refresh tokens + RBAC on all protected routes
+- No feature complete without tests; every module documented
